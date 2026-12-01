@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎄 聖誕好壞禮物秘密抽籤｜天使與惡魔交換禮物</title>
-  <meta name="description" content="4人專屬聖誕好禮物＆壞禮物秘密配對抽籤！不抽到自己、好壞禮物不重複送同一人，產生獨立加密連結遠端各自揭曉。" />
-  <meta property="og:title" content="🎄 聖誕好壞禮物秘密抽籤信封" />
-  <meta property="og:description" content="點開你的專屬聖誕信封，看看你的【😇 好禮物】與【😈 壞禮物】分別要送給誰！" />
+  <title>🎄 聖誕好禮物＆怪禮物秘密抽籤</title>
+  <meta name="description" content="4人專屬聖誕好禮物＆怪禮物抽籤！好禮物抽送禮對象（不抽自己），怪禮物從 300 個詞彙隨機抽出 2 個關鍵字主題。" />
+  <meta property="og:title" content="🎄 Secret Holiday Gift Exchange" />
+  <meta property="og:description" content="Open your private invitation to reveal your Good Gift recipient & Weird Gift keywords!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -23,15 +23,15 @@
     <section id="organizer-view" hidden>
       <header class="hero-header">
         <div class="eyebrow-badge">🎅 4 人專屬・遠端秘密抽籤</div>
-        <h1>聖誕<span>好壞禮物</span>交換抽籤</h1>
+        <h1>聖誕<span>好禮物＆怪禮物</span>抽籤</h1>
         <p class="hero-desc">
-          每個人準備一份 <strong>😇 好禮物</strong> 與一份 <strong>😈 壞禮物</strong>。<br />
-          系統會自動隨機配對，並產生 <strong>4 條獨立加密連結</strong> 傳給朋友各自開獎！
+          每個人準備一份 <strong>😇 好禮物</strong>（抽送禮對象）與一份 <strong>👽 怪禮物</strong>（從 300 個詞彙抽 2 個關鍵字當主題）。<br />
+          系統會產生 <strong>4 條獨立加密連結</strong> 傳給朋友各自開獎！
         </p>
 
         <div class="rule-pills">
-          <span class="rule-pill">🚫 絕不抽到自己</span>
-          <span class="rule-pill">🔀 好壞禮物必送不同人</span>
+          <span class="rule-pill">🚫 好禮物絕不抽到自己</span>
+          <span class="rule-pill">🎲 怪禮物抽 2 個詞彙主題</span>
           <span class="rule-pill">🤫 主揪也不會被破梗</span>
         </div>
 
@@ -85,22 +85,23 @@
 
         <div class="meta-fields">
           <label class="input-group">
-            <span class="input-label">🎄 活動名稱</span>
+            <span class="input-label">🎄 活動名稱（建議英文，會顯示在邀請函上）</span>
             <input
               type="text"
               id="event-title"
-              value="2026 聖誕好壞禮物交換派對"
-              placeholder="例如：2026 聖誕好壞禮物交換派對"
+              value="2026 Holiday Gift Exchange"
+              placeholder="例如：2026 Holiday Gift Exchange"
               maxlength="40"
             />
           </label>
 
           <label class="input-group">
-            <span class="input-label">📝 預算與規則提醒（選填）</span>
+            <span class="input-label">📝 預算與規則提醒（選填，會顯示在邀請函上）</span>
             <input
               type="text"
               id="event-note"
-              placeholder="例如：好禮物 $500 內／壞禮物限家裡用不到的廢物，12/24 揭曉！"
+              value="Good gift under $1000 · Weird gift under $500 · Dec 24"
+              placeholder="例如：Good gift under $1000 · Weird gift under $500 · Dec 24"
               maxlength="80"
             />
           </label>
@@ -153,89 +154,93 @@
       </section>
     </section>
 
-    <!-- ==================== 2. 參加者專屬拆信封頁 ==================== -->
-    <section id="participant-view" hidden>
+    <!-- ==================== 2. 參加者專屬拆信封頁 (Full English Minimalist) ==================== -->
+    <section id="participant-view" class="en-minimal" hidden>
       <div id="demo-banner" class="demo-banner" hidden>
-        <span>🧪 <strong>邀請函範例預覽模式</strong>：這是朋友點開專屬連結後會看到的畫面（使用虛擬名單，不會影響正式抽籤）</span>
-        <a href="./" class="btn btn-gold btn-sm">返回主揪抽籤頁 ➔</a>
+        <span>Preview Mode — Sample invitation view (no real draw affected)</span>
+        <a href="./" class="btn btn-gold btn-sm">Back to Organizer ➔</a>
       </div>
 
       <header class="hero-header compact">
-        <div id="ticket-batch-id" class="eyebrow-badge">場次編號 #----</div>
-        <h1 id="ticket-event-title">聖誕好壞禮物交換派對</h1>
+        <div id="ticket-batch-id" class="eyebrow-badge">DRAW #----</div>
+        <h1 id="ticket-event-title">2026 Holiday Gift Exchange</h1>
         <p id="ticket-event-note" class="note-pill" hidden></p>
       </header>
 
-      <!-- 第一關：防誤點確認信封 -->
+      <!-- Step 1: Envelope Gate -->
       <div id="envelope-gate" class="glass-card envelope-card">
         <div class="wax-seal" aria-hidden="true">🎄</div>
-        <p class="envelope-label">這封秘密聖誕抽籤信封屬於</p>
+        <p class="envelope-label">A Secret Invitation For</p>
         <h2 id="gate-holder-name" class="holder-big-name">---</h2>
         <p class="envelope-warning">
-          🤫 如果你<strong>不是本人</strong>，請立刻關掉畫面不要偷看喔！<br />
-          確認四周沒有人偷喵你的螢幕後，再拆開信封吧✨
+          Please close this page if you are <strong>not</strong> the recipient.<br />
+          Make sure nobody is peeking at your screen before opening.
         </p>
         <button type="button" id="open-envelope-btn" class="btn btn-primary btn-lg btn-block">
-          🎁 我是 <span id="gate-open-btn-name"></span>，拆開專屬信封
+          Open My Envelope — <span id="gate-open-btn-name"></span>
         </button>
       </div>
 
-      <!-- 第二關：翻牌揭曉好禮物與壞禮物 -->
+      <!-- Step 2: Reveal Cards -->
       <div id="reveal-stage" hidden>
         <div class="stage-intro">
           <p>
-            嗨 <strong id="reveal-holder-name"></strong>！點擊下方兩張聖誕卡牌，<br />
-            揭曉你的 <strong>好禮物</strong> 與 <strong>壞禮物</strong> 分別要送給誰 👇
+            Hi <strong id="reveal-holder-name"></strong>, tap each card below<br />
+            to reveal your <strong>Good Gift</strong> recipient &amp; <strong>Weird Gift</strong> keywords.
           </p>
         </div>
 
         <div class="flip-cards-grid">
-          <!-- 好禮物卡 -->
+          <!-- Good Gift Card -->
           <div
             id="card-good"
             class="flip-card good-theme"
             role="button"
             tabindex="0"
             aria-pressed="false"
-            aria-label="點擊翻開好禮物送禮對象"
+            aria-label="Reveal your Good Gift recipient"
           >
             <div class="flip-card-inner">
               <div class="flip-card-front">
-                <span class="card-tag">ANGEL GIFT</span>
+                <span class="card-tag">ANGEL · GOOD GIFT</span>
                 <div class="card-emoji" aria-hidden="true">😇</div>
-                <h3>好禮物要送給誰？</h3>
-                <p class="tap-hint">✨ 點擊卡牌翻開揭曉</p>
+                <h3>Who gets your Good Gift?</h3>
+                <p class="tap-hint">Tap to reveal</p>
               </div>
               <div class="flip-card-back">
-                <span class="card-tag">😇 你的好禮物送給</span>
-                <div class="card-emoji-sm" aria-hidden="true">🎁✨</div>
+                <span class="card-tag">GOOD GIFT FOR</span>
+                <div class="card-emoji-sm" aria-hidden="true">🎁</div>
                 <div id="good-target-name" class="target-reveal-name">---</div>
-                <p class="card-desc">準備一份讓他感動滿滿的天使好禮吧！</p>
+                <p class="card-desc">Pick something thoughtful they will genuinely love.</p>
               </div>
             </div>
           </div>
 
-          <!-- 壞禮物卡 -->
+          <!-- Weird Gift Card -->
           <div
             id="card-bad"
             class="flip-card bad-theme"
             role="button"
             tabindex="0"
             aria-pressed="false"
-            aria-label="點擊翻開壞禮物送禮對象"
+            aria-label="Reveal your Weird Gift keywords"
           >
             <div class="flip-card-inner">
               <div class="flip-card-front">
-                <span class="card-tag">DEVIL GIFT</span>
-                <div class="card-emoji" aria-hidden="true">😈</div>
-                <h3>壞禮物要送給誰？</h3>
-                <p class="tap-hint">🔥 點擊卡牌翻開揭曉</p>
+                <span class="card-tag">WEIRD GIFT · 2 KEYWORDS</span>
+                <div class="card-emoji" aria-hidden="true">👽</div>
+                <h3>What’s your Weird Gift theme?</h3>
+                <p class="tap-hint">Tap to reveal</p>
               </div>
               <div class="flip-card-back">
-                <span class="card-tag">😈 你的壞禮物送給</span>
-                <div class="card-emoji-sm" aria-hidden="true">💣🤣</div>
-                <div id="bad-target-name" class="target-reveal-name">---</div>
-                <p class="card-desc">盡情發揮創意，讓他拆開時哭笑不得！</p>
+                <span class="card-tag">WEIRD GIFT KEYWORDS</span>
+                <div class="card-emoji-sm" aria-hidden="true">🎲</div>
+                <div class="weird-words-box">
+                  <span id="weird-word-1" class="weird-word-chip">---</span>
+                  <span class="weird-word-x" aria-hidden="true">×</span>
+                  <span id="weird-word-2" class="weird-word-chip">---</span>
+                </div>
+                <p class="card-desc">Prepare a weird gift inspired by these two keywords.</p>
               </div>
             </div>
           </div>
@@ -243,37 +248,37 @@
 
         <div class="stage-actions">
           <button type="button" id="reveal-all-btn" class="btn btn-gold">
-            ✨ 一鍵翻開兩張卡牌
+            Reveal Both Cards
           </button>
         </div>
 
-        <!-- 雙卡皆翻開後的截圖保存清單 -->
+        <!-- Summary Checklist -->
         <div id="mission-summary" class="glass-card summary-card" hidden>
-          <div class="summary-title">📸 <span id="summary-holder"></span> 的秘密送禮任務清單</div>
+          <div class="summary-title"><span id="summary-holder"></span>’s Secret Gift List</div>
           <div class="summary-rows">
             <div class="summary-row good">
-              <span class="summary-badge">😇 好禮物送給</span>
+              <span class="summary-badge">😇 Good Gift For</span>
               <strong id="summary-good-target">---</strong>
             </div>
             <div class="summary-row bad">
-              <span class="summary-badge">😈 壞禮物送給</span>
-              <strong id="summary-bad-target">---</strong>
+              <span class="summary-badge">👽 Weird Gift Keywords</span>
+              <strong id="summary-weird-words">---</strong>
             </div>
           </div>
-          <p class="summary-tip">記得先<strong>截圖保存</strong>這張任務卡，並在交換禮物當天前絕對保密喔！🎄</p>
+          <p class="summary-tip">Take a <strong>screenshot</strong> to save this list and keep it secret until the party.</p>
         </div>
 
         <footer class="participant-footer">
-          <p class="party-wish">🎄 祝你們有個超歡樂的聖誕交換禮物派對！</p>
+          <p class="party-wish">Wishing you a joyful holiday gift exchange ✨</p>
         </footer>
       </div>
     </section>
 
     <!-- ==================== 3. 無效連結提示頁 ==================== -->
-    <section id="invalid-ticket-view" class="glass-card error-view" hidden>
+    <section id="invalid-ticket-view" class="glass-card error-view en-minimal" hidden>
       <div class="wax-seal" aria-hidden="true">⛄</div>
-      <h2>咦？這條抽籤連結好像不完整</h2>
-      <p>可能是複製訊息時漏掉了最後幾個字元，請聯絡主揪重新傳一次你的專屬連結喔！</p>
+      <h2>This invitation link looks incomplete</h2>
+      <p>Part of the URL may have been cut off. Please ask the host to resend your personal link.</p>
     </section>
   </main>
 

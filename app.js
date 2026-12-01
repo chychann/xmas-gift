@@ -1,15 +1,46 @@
 /**
- * 聖誕好壞禮物秘密抽籤 (4人專屬版)
+ * 聖誕好禮物＆怪禮物秘密抽籤 (4人專屬版)
  * 規則：
- * 1. 共 4 人參加，每個人準備 1 個好禮物、1 個壞禮物。
- * 2. 每個人都會剛好收到 1 個好禮物、1 個壞禮物（收禮對象皆不重複）。
- * 3. 不能抽到自己（good[i] !== i && bad[i] !== i）。
- * 4. 同一個人的好禮物與壞禮物「不能」送給同一個人（good[i] !== bad[i]）。
- * 5. 每條專屬連結僅封裝「該名參加者自己」的抽籤結果並進行混淆編碼，主揪與其他人皆無法從自己的連結推算出全部配對。
+ * 1. 共 4 人參加，每個人準備 1 個「好禮物」（隨機抽 1 位送禮對象，絕不抽到自己）
+ *    與 1 個「怪禮物」（從 300 個詞彙中隨機抽出 2 個關鍵字當作禮物主題，不抽對象）。
+ * 2. 每條專屬連結僅封裝「該名參加者自己」的抽籤結果並進行混淆編碼。
  */
 
 (() => {
   'use strict';
+
+  const WEIRD_WORDS = [
+    '微風', '苦澀', '燦爛', '吝嗇', '清澈', '慈祥', '狂暴', '採收', '城堡', '冰冷',
+    '模糊', '烘焙', '綻放', '燃燒', '香料', '花朵', '宮殿', '雷鳴', '開墾', '玻璃',
+    '躲藏', '衝刺', '複雜', '挑戰', '航行', '態度', '森林', '整理', '倒映', '溫暖',
+    '鹹濕', '古老', '撐傘', '騎士', '海豚', '山岳', '希望', '夜空', '破解', '嚴肅',
+    '果實', '後悔', '專注', '解答', '遇見', '海洋', '畫面', '陪伴', '悲傷', '木頭',
+    '河水', '迫切', '偵探', '神秘', '樸實', '雲朵', '渺小', '溫柔', '快樂', '計算',
+    '凌亂', '祈禱', '書架', '老鼠', '狐狸', '月亮', '驕傲', '朋友', '飄落', '凝視',
+    '獨特', '表達', '故事', '房間', '愚蠢', '改變', '緊張', '咖啡', '鋒利', '沉穩',
+    '陽光', '荒涼', '村莊', '勤勞', '孤獨', '沖泡', '瓷器', '石頭', '判決', '翱翔',
+    '眼神', '海浪', '孔雀', '歡呼', '編織', '煙火', '凝結', '喧囂', '狡猾', '吹拂',
+    '豐富', '普通', '柔和', '幸運', '街道', '清晰', '誠實', '膽小', '脆弱', '璀璨',
+    '溪流', '沙漠', '跳躍', '酸甜', '虛幻', '交談', '奔跑', '閱讀', '驚訝', '霜雪',
+    '泡影', '滋養', '漂浮', '磨練', '岩石', '深邃', '簡潔', '乾淨', '獵豹', '掙脫',
+    '閃耀', '累積', '銘記', '疑惑', '新鮮', '散漫', '推理', '珍貴', '濕潤', '活潑',
+    '土地', '寂寞', '時光', '馳騁', '成熟', '粗糙', '照亮', '鍛造', '仰望', '敏捷',
+    '穿梭', '追尋', '拘束', '保存', '寧靜', '靈魂', '地震', '彩虹', '思考', '機智',
+    '勾勒', '寶劍', '搖曳', '蜂蜜', '耕種', '泥土', '熱鬧', '探索', '火焰', '遙遠',
+    '屹立', '工匠', '甜美', '羽毛', '怒吼', '奉獻', '天真', '過濾', '覺醒', '憤怒',
+    '伸展', '採集', '線條', '星辰', '青澀', '擁抱', '寬廣', '飛鳥', '旋律', '跋涉',
+    '眼淚', '搖晃', '輕盈', '演奏', '法官', '學者', '守護', '謙虛', '長輩', '叮嚀',
+    '華麗', '奇幻', '堅定', '改善', '混濁', '調味', '誓言', '品嚐', '歌唱', '漫步',
+    '宇宙', '商人', '燭光', '真實', '英雄', '創造', '盛開', '夢想', '文物', '懷念',
+    '知識', '呼吸', '強烈', '展示', '信任', '旅人', '熾熱', '繽紛', '飛翔', '消逝',
+    '青春', '比賽', '榨汁', '流浪', '自由', '孩童', '微弱', '雕刻', '滄桑', '平靜',
+    '午後', '貧瘠', '升空', '湖泊', '檸檬', '雨天', '永恆', '聆聽', '枷鎖', '信念',
+    '麵包', '燈塔', '描繪', '鯨魚', '悠閒', '問題', '蜜蜂', '符號', '丟棄', '音符',
+    '逃跑', '短暫', '市集', '決定', '腐朽', '草原', '無畏', '遺忘', '整齊', '破碎',
+    '嬉戲', '海風', '倒楣', '滑落', '記憶', '拍打', '精緻', '收拾', '悠揚', '龐大',
+    '慵懶', '潛水', '柔軟', '慷慨', '貓咪', '建造', '揮舞', '歡笑', '情感', '勇敢',
+    '撿拾', '清掃', '繁華', '迷宮', '慶典', '寶石', '都市', '彼岸', '芳香', '辛辣',
+  ];
 
   // ---------- 1. 亂數與演算法 ----------
 
@@ -51,34 +82,31 @@
   }
 
   /**
-   * 枚舉 N=4 所有合法的 (goodPerm, badPerm) 配對組合並均勻隨機抽出 1 組
-   * 對於 4 人，共有 9 種完全錯排 (derangements)，互相不重疊的合法 (good, bad) 組合共有 24 組
+   * 枚舉 N=4 所有完全錯排 (derangements) 並均勻隨機抽出 1 組好禮物對象分配
    */
-  function drawGoodAndBadAssignments(count = 4) {
+  function drawGoodAssignments(count = 4) {
     const indices = Array.from({ length: count }, (_, i) => i);
-    const allPerms = getPermutations(indices);
-
-    // 過濾出完全錯排（自己不抽到自己）
-    const derangements = allPerms.filter((perm) =>
+    const derangements = getPermutations(indices).filter((perm) =>
       perm.every((target, idx) => target !== idx)
     );
+    return derangements[secureRandomInt(derangements.length)];
+  }
 
-    // 找出好禮物與壞禮物對象完全不重疊的所有合法配對
-    const validPairs = [];
-    for (const good of derangements) {
-      for (const bad of derangements) {
-        const noOverlap = good.every((goodTarget, idx) => goodTarget !== bad[idx]);
-        if (noOverlap) {
-          validPairs.push({ good, bad });
-        }
-      }
+  /**
+   * 從 300 個詞彙中均勻抽出不重複的詞彙（每人 2 個）作為怪禮物主題
+   */
+  function drawWeirdWordPairs(count = 4, wordsPerPerson = 2) {
+    const pool = WEIRD_WORDS.slice();
+    const totalNeeded = count * wordsPerPerson;
+    for (let i = 0; i < totalNeeded; i++) {
+      const swapIdx = i + secureRandomInt(pool.length - i);
+      [pool[i], pool[swapIdx]] = [pool[swapIdx], pool[i]];
     }
-
-    if (validPairs.length === 0) {
-      throw new Error('找不到符合條件的配對組合');
+    const pairs = [];
+    for (let p = 0; p < count; p++) {
+      pairs.push(pool.slice(p * wordsPerPerson, (p + 1) * wordsPerPerson));
     }
-
-    return validPairs[secureRandomInt(validPairs.length)];
+    return pairs;
   }
 
   // ---------- 2. 專屬連結混淆編碼 (Base64URL + 隨機 Salt XOR) ----------
@@ -156,7 +184,13 @@
 
     const json = new TextDecoder().decode(plainBytes);
     const data = JSON.parse(json);
-    if (!data || typeof data.p !== 'string' || typeof data.g !== 'string' || typeof data.b !== 'string') {
+    if (
+      !data ||
+      typeof data.p !== 'string' ||
+      typeof data.g !== 'string' ||
+      !Array.isArray(data.w) ||
+      data.w.length !== 2
+    ) {
       throw new Error('抽籤資料格式不正確');
     }
     return data;
@@ -311,13 +345,13 @@
 
   function buildInviteMessage(item) {
     const link = buildShareUrl(item.token);
-    const title = state.eventTitle || '聖誕好壞禮物交換派對';
+    const title = state.eventTitle || '2026 Holiday Gift Exchange';
     return (
-      `🎄 嗨 ${item.name}！\n` +
-      `「${title}」的秘密抽籤結果出爐囉（場次 #${state.batchId}）✨\n\n` +
-      `請點開下方你的專屬連結，看看你的【😇 好禮物】跟【😈 壞禮物】分別要送給誰：\n` +
+      `🎄 Hi ${item.name}!\n` +
+      `Your secret draw for "${title}" is ready (Draw #${state.batchId}) ✨\n\n` +
+      `Open your private invitation to see your Good Gift recipient & Weird Gift keywords:\n` +
       `${link}\n\n` +
-      `🤫 溫馨提醒：這條連結只有你能開，看完記得截圖保存並保密到交換禮物當天喔！`
+      `🤫 Keep it secret and screenshot your card once revealed!`
     );
   }
 
@@ -454,10 +488,11 @@
       }
 
       const eventTitle =
-        document.getElementById('event-title').value.trim() || '聖誕好壞禮物交換派對';
+        document.getElementById('event-title').value.trim() || '2026 Holiday Gift Exchange';
       const eventNote = document.getElementById('event-note').value.trim();
 
-      const { good, bad } = drawGoodAndBadAssignments(4);
+      const good = drawGoodAssignments(4);
+      const weirdPairs = drawWeirdWordPairs(4, 2);
       const batchId = generateBatchId();
 
       state.batchId = batchId;
@@ -465,13 +500,13 @@
       state.eventNote = eventNote;
       state.tickets = names.map((personName, i) => {
         const payload = {
-          v: 1,
+          v: 2,
           id: batchId,
           e: eventTitle,
           n: eventNote,
           p: personName,
           g: names[good[i]],
-          b: names[bad[i]],
+          w: weirdPairs[i],
         };
         return {
           name: personName,
@@ -518,15 +553,15 @@
     const view = document.getElementById('participant-view');
     view.hidden = false;
 
-    const titleText = data.e || '聖誕好壞禮物交換派對';
+    const titleText = data.e || '2026 Holiday Gift Exchange';
     document.getElementById('ticket-event-title').textContent = titleText;
     document.getElementById('ticket-batch-id').textContent = data.id
-      ? `場次編號 #${data.id}`
-      : '專屬秘密籤詩';
+      ? `DRAW #${data.id}`
+      : 'SECRET INVITATION';
 
     const noteBox = document.getElementById('ticket-event-note');
     if (data.n) {
-      noteBox.textContent = `📌 派對備註：${data.n}`;
+      noteBox.textContent = `${data.n}`;
       noteBox.hidden = false;
     }
 
@@ -537,10 +572,11 @@
     // 填入揭曉後的資料
     document.getElementById('reveal-holder-name').textContent = data.p;
     document.getElementById('good-target-name').textContent = data.g;
-    document.getElementById('bad-target-name').textContent = data.b;
+    document.getElementById('weird-word-1').textContent = data.w[0];
+    document.getElementById('weird-word-2').textContent = data.w[1];
     document.getElementById('summary-holder').textContent = data.p;
     document.getElementById('summary-good-target').textContent = data.g;
-    document.getElementById('summary-bad-target').textContent = data.b;
+    document.getElementById('summary-weird-words').textContent = `${data.w[0]}  ×  ${data.w[1]}`;
 
     const gateCard = document.getElementById('envelope-gate');
     const revealArea = document.getElementById('reveal-stage');
@@ -619,13 +655,13 @@
 
     if (isDemo) {
       initParticipantView(null, {
-        v: 1,
+        v: 2,
         id: 'DEMO',
-        e: '2026 聖誕好壞禮物交換派對',
-        n: '好禮物 $500 內／壞禮物限家裡用不到的廢物，12/24 揭曉！',
-        p: '阿明（範例）',
-        g: '小美',
-        b: '阿傑',
+        e: '2026 Holiday Gift Exchange',
+        n: 'Good gift under $1000 · Weird gift under $500 · Dec 24',
+        p: 'Alex (Preview)',
+        g: 'Mia',
+        w: ['迷宮', '檸檬'],
       });
     } else if (ticketToken) {
       initParticipantView(ticketToken);
